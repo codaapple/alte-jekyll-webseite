@@ -22,6 +22,7 @@ npm run build    # fertige Seite in dist/
 | köpfchen | `src/pages/koepfchen.astro` |
 | Screenshots von köpfchen | `src/assets/koepfchen/` (Bild hineinlegen genügt) |
 | Bubble Odysea | `src/pages/bubble-odysea.astro` |
+| Bachelorarbeit | `src/pages/bachelorarbeit.astro`, Demo in `src/components/LinealDemo.svelte`, PDF in `public/` |
 | Blogbeiträge | `src/content/blog/*.md` |
 | Farben und Schriften | `src/styles/global.css` |
 | Offline-Demo (Startseite) | `src/components/OfflineDemo.svelte` |

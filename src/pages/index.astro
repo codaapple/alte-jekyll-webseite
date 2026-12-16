@@ -23,7 +23,7 @@ const datum = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month
           <button type="button" id="witz" aria-expanded="false" aria-controls="pointe">Was ist der Lieblings&shy;datentyp eines Gespensts?</button>
           <p id="pointe" hidden>Der Boo-lean.</p>
         </div>
-        {profil.zurzeit && <p class="kasten unten">{profil.zurzeit}</p>}
+        {profil.zurzeit && <p class="kasten unten">{profil.zurzeitLink ? <a href={profil.zurzeitLink}>{profil.zurzeit}</a> : profil.zurzeit}</p>}
       </div></div>
       <div class="panel"><div class="in wort">
         <p class="satz">Ich baue Apps und Spiele und studiere Informatik an der Universität der Bundeswehr München.</p>
@@ -61,6 +61,26 @@ const datum = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month
       <div class="panel links"><div class="in"><Image src={level} alt="Die Kumpelblase rollt über ein gesunkenes Schiffsdeck mit Steuerrad" class="fuellt" widths={[500]} sizes="(min-width: 900px) 500px, 100vw" /></div></div>
     </div>
     <p class="kasten jam">Thema des Jams: Bubbles</p>
+  </section>
+
+  <section class="rand abschnitt">
+    <div class="reihe arbeit">
+      <div class="panel"><div class="in wort">
+        <h2>Warum ist <span class="formel">a + b = b + a?</span></h2>
+        <p>Darum geht es in meiner Bachelorarbeit. Addiert wird mit dem Lineal, und die Antwort steckt in einer Figur aus sechs Punkten. Auf der Seite dazu kann man selbst zeichnen.</p>
+        <p><a class="knopf" href="/bachelorarbeit/">Zur Bachelorarbeit</a></p>
+      </div></div>
+      <div class="panel"><div class="in">
+        <svg viewBox="0 0 620 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Zeichnung: 2 + 1 in Blau und 1 + 2 in Pink enden beide im Punkt 3">
+          <path class="gitter" d="M60 0 V400 M180 0 V400 M300 0 V400 M420 0 V400 M540 0 V400 M0 60 H620 M0 180 H620" />
+          <path d="M0 300 H620 M180 400 V0" /><path d="M0 60 H620" stroke-dasharray="2 10" />
+          <g stroke="#2b57c9"><path stroke-dasharray="12 10" d="M150 30 L450 330 M300 340 V0" /><path stroke-width="8" d="M260 20 L570 330" /></g>
+          <g stroke="#ac3278"><path stroke-dasharray="12 10" d="M160 20 L315 330 M420 340 V0" /><path stroke-width="8" d="M400 20 L555 330" /></g>
+          <circle cx="540" cy="300" r="13" fill="#ffd84d" />
+          <g class="zahl"><text x="286" y="362">1</text><text x="406" y="362">2</text><text x="526" y="362">3</text></g>
+        </svg>
+      </div></div>
+    </div>
   </section>
 
   <div class="rand abschnitt zwei">
@@ -132,6 +152,14 @@ const datum = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month
   .links :global(.fuellt) { object-position: 0 100%; }
   .jam { position: relative; display: block; width: fit-content; margin: -30px auto 0; }
 
+  .kasten a { text-decoration-color: var(--tinte); }
+  .arbeit .in { min-height: 400px; }
+  .arbeit h2 { font-size: 56px; }
+  .formel { white-space: nowrap; }
+  .arbeit svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--tinte); stroke-width: 4; stroke-linecap: round; }
+  .arbeit .gitter { stroke: #dfe5cf; stroke-width: 3; }
+  .arbeit .zahl { font: 900 44px var(--titel); fill: var(--tinte); stroke: #fff; stroke-width: 8; paint-order: stroke; }
+
   .zwei { display: grid; gap: 80px 64px; }
   .stationen { display: grid; gap: 32px; margin-top: 32px; }
   .stationen p + p { margin-top: 4px; }
@@ -154,6 +182,8 @@ const datum = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month
     .vorspann { grid-template-columns: 5fr 7fr; align-items: start; }
     .vorspann h2 { font-size: 88px; line-height: 0.9; }
     .spiel { grid-template-columns: 1.5fr 1fr; }
+    .arbeit { grid-template-columns: 1fr 1.2fr; }
+    .arbeit .wort { padding: 40px 88px 40px 48px; }
     .zwei { grid-template-columns: 1fr 1fr; }
     .beitraege { grid-template-columns: repeat(3, 1fr); }
   }
@@ -161,6 +191,9 @@ const datum = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month
     h1 { white-space: normal; font-size: 17.6vw; line-height: 0.84; }
     .titelbild .bild .in { min-height: 0; aspect-ratio: 1; }
     .spiel .in { min-height: 0; aspect-ratio: 16 / 10; }
+    .arbeit .in { min-height: 0; }
+    .arbeit .panel:last-child .in { aspect-ratio: 62 / 40; }
+    .arbeit h2 { font-size: 44px; }
     .blase { left: 10px; top: 10px; width: 148px; }
     .blase button { font-size: 18px; line-height: 21px; padding: 10px 12px; }
     .satz { font-size: 30px; line-height: 34px; }

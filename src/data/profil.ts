@@ -4,8 +4,9 @@ export const profil = {
   name: 'Zoe Wellershausen',
   mail: 'software@zoewelli.de',
   github: 'https://github.com/codaapple',
-  // Gelber Kasten im Titelbild. Für alle drei Felder gilt: leer lassen = wird nicht angezeigt
-  zurzeit: 'Zurzeit: Bachelorarbeit, Abgabe im Januar',
+  // Gelber Kasten im Titelbild. Für alle Felder gilt: leer lassen = wird nicht angezeigt
+  zurzeit: 'Frisch abgegeben: meine Bachelorarbeit',
+  zurzeitLink: '/bachelorarbeit/',
   linkedin: '',
   lebenslaufPdf: '',
 };
@@ -24,7 +25,7 @@ export const werdegang: Station[] = [
     was: 'Informatik, Bachelor of Science',
     wo: 'Universität der Bundeswehr München',
     link: 'https://www.unibw.de',
-    text: 'Ich schreibe gerade meine Bachelorarbeit und gebe sie im Januar 2027 ab.',
+    text: 'Meine Bachelorarbeit über das Addieren mit dem Lineal habe ich im Dezember 2026 abgegeben.',
   },
   {
     was: 'Cybersecurity, Master of Science',
